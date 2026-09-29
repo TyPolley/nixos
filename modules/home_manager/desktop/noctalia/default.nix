@@ -258,42 +258,47 @@
 
         idle.enabled = false;
 
+        # general = {
+        #   avatarImage = "../../../../assets/Emil3.png";
+        #   lockOnSuspend = false;
+        #   enableBlurBehind = false;
+        #   showScreenCorners = false;
+        #   showChangelogOnStartup = false;
+        #   telemetryEnabled = false;
+        # };
+
         general = {
-          avatarImage = "../../../../assets/Emil3.png";
-          lockOnSuspend = false;
+          avatarImage = "${avatar}";
+
           enableBlurBehind = false;
           showScreenCorners = false;
           showChangelogOnStartup = false;
           telemetryEnabled = false;
+
+          lockOnSuspend = true;
+
+          compactLockScreen = false;
+          lockScreenAnimations = true;
+
+          showSessionButtonsOnLockScreen = true;
+          showHibernateOnLockScreen = false;
+
+          enableLockScreenMediaControls = true;
+
+          enableLockScreenCountdown = false;
+
+          # lockScreenBlur = 20;
+          # lockScreenTint = 0.25;
+
+          # Empty means all monitors
+          lockScreenMonitors = [ ];
+
+          clockStyle = "custom";
+          clockFormat = "hh\nmm";
+
+          autoStartAuth = false;
+          passwordChars = true;
         };
-
-        # general = {
-        #   avatarImage = "${avatar}";
-
-        #   lockOnSuspend = true;
-
-        #   compactLockScreen = false;
-        #   lockScreenAnimations = true;
-
-        #   showSessionButtonsOnLockScreen = true;
-        #   showHibernateOnLockScreen = false;
-
-        #   enableLockScreenMediaControls = true;
-
-        #   enableLockScreenCountdown = false;
-
-        #   # lockScreenBlur = 20;
-        #   # lockScreenTint = 0.25;
-
-        #   # Empty means all monitors
-        #   lockScreenMonitors = [ ];
-
-        #   clockStyle = "custom";
-        #   clockFormat = "hh\nmm";
-
-        #   autoStartAuth = false;
-        #   passwordChars = true;
-        # };
   
       };
     };
