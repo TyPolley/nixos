@@ -1,14 +1,26 @@
 { inputs, ... }:
 
 {
-  flake.homeModules.hmNoctalia = { pkgs, ... }: {
+  flake.homeModules.hmNoctalia = { pkgs, ... }: 
+  
+  let 
+    wallpaper = ../../../../assets/background.jpg;
+    avatar = ../../../../assets/Emil3.png;
+  in
+  {
     imports = [
       inputs.noctalia.homeModules.default
     ];
 
+    home.file.".cache/noctalia/wallpapers.json".text =
+      builtins.toJSON {
+        defaultWallpaper = "${wallpaper}";
+        wallpapers = {};
+      };
+
     programs.noctalia-shell = {
       enable = true;
-      systemd.enable = true;
+      # systemd.enable = true;
 
       settings = {
         settingsVersion = 0;
@@ -76,7 +88,7 @@
           frameRadius = 12;
           outerCorners = true;
           hideOnOverview = false;
-          displayMode = "always_visible";
+          displayMode = "auto_hide";
           autoHideDelay = 500;
           autoShowDelay = 150;
           showOnWorkspaceSwitch = true;
@@ -204,7 +216,10 @@
         };        
 
         wallpaper = {
-          enable = false;
+          enabled = true;
+          enableMultiMonitorDirectories = false;
+          setWallpaperOnAllMonitors = true;
+          fillMode = "crop";
         };
 
         colors = {
@@ -251,6 +266,35 @@
           showChangelogOnStartup = false;
           telemetryEnabled = false;
         };
+
+        # general = {
+        #   avatarImage = "${avatar}";
+
+        #   lockOnSuspend = true;
+
+        #   compactLockScreen = false;
+        #   lockScreenAnimations = true;
+
+        #   showSessionButtonsOnLockScreen = true;
+        #   showHibernateOnLockScreen = false;
+
+        #   enableLockScreenMediaControls = true;
+
+        #   enableLockScreenCountdown = false;
+
+        #   # lockScreenBlur = 20;
+        #   # lockScreenTint = 0.25;
+
+        #   # Empty means all monitors
+        #   lockScreenMonitors = [ ];
+
+        #   clockStyle = "custom";
+        #   clockFormat = "hh\nmm";
+
+        #   autoStartAuth = false;
+        #   passwordChars = true;
+        # };
+  
       };
     };
 
@@ -306,14 +350,17 @@
     #     WantedBy = [ "graphical-session.target" ];
     #   };
     # };
-    # xdg.configFile."autostart/noctalia-shell.desktop".text = ''
-    #   [Desktop Entry]
-    #   Type=Application
-    #   Name=Noctalia Shell
-    #   Exec=noctalia-shell
-    #   Terminal=false
-    #   X-KDE-autostart-after=panel
-    #   X-KDE-StartupNotify=false
-    # '';
+    xdg.configFile."autostart/noctalia-shell.desktop".text = ''
+      [Desktop Entry]
+      Type=Application
+      Name=Noctalia Shell
+      Exec=noctalia-shell
+      Terminal=false
+      X-KDE-autostart-after=panel
+      X-KDE-StartupNotify=false
+    '';
+  
+
+  
   };
 }
