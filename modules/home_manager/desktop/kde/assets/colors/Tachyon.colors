@@ -7,7 +7,11 @@ ForegroundNormal=232,216,255
 
 [Colors:View]
 BackgroundNormal=17,13,26
+BackgroundAlternate=13,9,20
 ForegroundNormal=232,216,255
+ForegroundInactive=181,143,255
+DecorationFocus=181,143,255
+DecorationHover=76,58,112
 
 [Colors:Button]
 BackgroundNormal=76,58,112
@@ -15,7 +19,7 @@ ForegroundNormal=232,216,255
 
 [Colors:Selection]
 BackgroundNormal=181,143,255
-ForegroundNormal=0,0,0
+ForegroundNormal=255,255,255
 
 [WM]
 activeBackground=17,13,26
