@@ -7,9 +7,9 @@
       ani-cli = pkgs.stdenvNoCC.mkDerivation {
         pname = "ani-cli";
         version = "unstable";
+
         
         #if upstream changes, you might need a new hash
-
         src = pkgs.fetchFromGitHub {
           owner = "pystardust";
           repo = "ani-cli";
