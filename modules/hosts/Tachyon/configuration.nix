@@ -26,7 +26,7 @@
       sysTachyonNvidia
       sysVirtualization
       sysSDDM
-      sysAniCli
+      # sysAniCli
     ];
 
     networking.hostName = "Tachyon";
