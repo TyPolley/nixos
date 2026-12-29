@@ -5,7 +5,7 @@
       self.homeModules.hmVesktop
       self.homeModules.hmFirefox
       #self.homeModules.hmQuickshell
-      self.homeModules.hmNoctalia
+      # self.homeModules.hmNoctalia
       self.homeModules.hmGit
       self.homeModules.hmKDE
       self.homeModules.hmKvantum
